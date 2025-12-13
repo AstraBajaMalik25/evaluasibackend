@@ -1,4 +1,4 @@
-import { Request, Response, NextFunction } from "express";
+import type { Request, NextFunction } from 'express';
 import { randomUUID } from "crypto";
 
 declare global {
@@ -11,7 +11,6 @@ declare global {
 
 export default function requestId(
   req: Request,
-  res: Response,
   next: NextFunction
 ) {
   req.requestId = randomUUID();
